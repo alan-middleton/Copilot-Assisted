@@ -28,7 +28,7 @@ Squash merging combines a PR's commits into one commit on the default branch. It
 
 ### Protect the default branch
 
-In **Settings → Rules → Rulesets** (or **Settings → Branches** for branch protection), review rules targeting `main` or the repository's actual default branch:
+Where supported, in **Settings → Rules → Rulesets** (or **Settings → Branches** for branch protection), review rules targeting `main` or the repository's actual default branch:
 
 - Require changes to reach the default branch through a pull request.
 - Consider requiring approving reviews and relevant status checks where practical.
@@ -36,7 +36,14 @@ In **Settings → Rules → Rulesets** (or **Settings → Branches** for branch 
 - Review bypass permissions, including administrator exemptions, so the effective policy matches the intended human approval boundary.
 - Test the effective controls with a safe, non-destructive change before relying on them.
 
-**Important:** An MCP approval prompt is an additional control, **not a substitute for GitHub branch protection or rulesets**. `AGENTS.md` is a behavioural agreement, not a technical enforcement mechanism. The repository owner must configure and verify the safeguards. Available enforcement features may depend on repository visibility and GitHub plan.
+**GitHub plan limitations:** Branch protection rules and rulesets may not be enforced on private repositories under some GitHub plans. Check the repository's own settings warnings and verify enforcement rather than assuming a configured rule is active. Where enforcement is unavailable:
+
+1. Keep Copilot writes on dedicated feature branches, never the default branch.
+2. Do not authorise direct writes to the default branch through MCP.
+3. Retain human review and manual merging of pull requests.
+4. Inspect PR changes and verify the merged result.
+
+These are **procedural safeguards, not equivalent technical protection** against direct writes. An MCP approval prompt is an additional control, **not a substitute for GitHub branch protection or rulesets**. `AGENTS.md` is a behavioural agreement, not an enforcement mechanism; the repository owner must configure and verify effective controls.
 
 ### MCP permissions
 
