@@ -9,3 +9,4 @@
 ## To discuss further
 
 - [ ] Whether to introduce Markdown linting for the project template, including tool choice and enforcement.
+- [ ] Whether to migrate the shared backlog from `TODO.md` to GitHub Issues.
