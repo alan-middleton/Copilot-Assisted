@@ -41,36 +41,34 @@ Prefer Conventional Commit messages.
 
 Never commit directly to `main`.
 
-### Current Connector Limitation
+### Copilot-Assisted Workflow
 
-The Copilot GitHub connector currently supports repository reads
-but has demonstrated limitations with several write operations.
+The GitHub connector has been validated for branch creation, file commits,
+multi-file pushes and pull request creation. Use these capabilities when
+available, subject to MCP authorisation and repository controls.
 
-Until reliable write access is established, use the following
-human-assisted workflow.
+1. Copilot and the repository owner establish the scope and approach.
+2. Copilot creates a dedicated branch from the default branch.
+3. Copilot reads the branch and prepares complete, ready-to-use changed
+   files with repository-relative paths. Do not provide partial patches,
+   diffs or isolated snippets as implementation deliverables.
+4. Copilot commits changes to the working branch, never directly to `main`.
+5. Copilot reads back the committed files and verifies their contents.
+6. Copilot creates a concise pull request targeting the default branch.
+7. Copilot reviews the pull request, including its diff, tests and risks.
+8. The repository owner reviews and merges the pull request.
+9. Copilot verifies the merged state and refreshes project context.
 
-### Human-Assisted Workflow
+### Approval and Fallback
 
-1. Copilot and the repository owner agree the scope of work.
-2. Copilot proposes a branch name following the conventions above.
-3. The repository owner creates the branch in GitHub.
-4. Copilot verifies the branch exists and reads its current state.
-5. Copilot provides complete, ready-to-use versions of every changed
-   file, including its repository-relative path. Never provide partial
-   patches, diffs or isolated code snippets as implementation deliverables.
-6. The repository owner commits and pushes the changes.
-7. Copilot retrieves the committed files from GitHub and verifies their
-   contents against the proposed versions.
-8. Copilot prepares a pull request title and description.
-9. The repository owner creates the pull request.
-10. Copilot reviews the pull request and identifies any concerns.
-11. The repository owner reviews and merges the pull request.
-12. Copilot verifies the merged state and refreshes project context.
-
-Do not claim repository changes succeeded without verifying them.
-
-If connector write capabilities become reliable, the workflow
-may be revised through the normal review process.
+- Human review and approval are required before merging. Copilot must not
+  invoke a merge operation or enable auto-merge, even if technically permitted.
+- If an MCP operation is denied or fails, stop that operation, report its
+  outcome and verify repository state without retrying the denied action.
+- If connector writes are unavailable, provide complete files with paths
+  for the repository owner to commit and push manually; then verify them.
+- Do not claim repository changes succeeded without reading them back.
+- Do not perform destructive actions without explicit human approval.
 
 ## Shared Context
 

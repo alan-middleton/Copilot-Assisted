@@ -1,0 +1,61 @@
+# Copilot-Assisted
+
+A reusable GitHub repository template for evidence-led collaboration between a repository owner and Microsoft Copilot.
+
+`AGENTS.md` describes the agent's working practices. This README describes the **human repository owner's** setup and approval responsibilities. The template does not configure GitHub permissions or protection rules automatically.
+
+## Start a project
+
+1. Select **Use this template** on GitHub and create a new repository.
+2. Replace this README with the new project's purpose, setup and current state, retaining any relevant owner-configuration guidance.
+3. Review `AGENTS.md` and adjust project-specific conventions through a branch and pull request.
+4. Configure repository settings and MCP permissions before allowing agent-assisted changes.
+
+## Repository owner checklist
+
+These are recommended settings for the human owner to review on **each new repository**. They are not enforced by `AGENTS.md`.
+
+### Pull request merging
+
+In **Settings → General → Pull Requests**:
+
+- Enable **Allow squash merging**.
+- Disable **Allow merge commits** and **Allow rebase merging** if you want squash-only history.
+- Enable **Automatically delete head branches** after merging.
+- Leave **Allow auto-merge** disabled to retain an explicit human merge decision.
+
+Squash merging combines a PR's commits into one commit on the default branch. It keeps history concise but does not preserve intermediate commits there.
+
+### Protect the default branch
+
+In **Settings → Rules → Rulesets** (or **Settings → Branches** for branch protection), review rules targeting `main` or the repository's actual default branch:
+
+- Require changes to reach the default branch through a pull request.
+- Consider requiring approving reviews and relevant status checks where practical.
+- Restrict force pushes and branch deletion.
+- Review bypass permissions, including administrator exemptions, so the effective policy matches the intended human approval boundary.
+- Test the effective controls with a safe, non-destructive change before relying on them.
+
+**Important:** An MCP approval prompt is an additional control, **not a substitute for GitHub branch protection or rulesets**. `AGENTS.md` is a behavioural agreement, not a technical enforcement mechanism. The repository owner must configure and verify the safeguards. Available enforcement features may depend on repository visibility and GitHub plan.
+
+### MCP permissions
+
+- Review which GitHub MCP operations are enabled and their approval settings.
+- Permit branch creation, file writes and PR creation as appropriate for the project.
+- Keep merge and other high-risk operations subject to human control; do not grant blanket approval merely because an operation is available.
+- If an approval is denied, confirm the requested operation did not change repository state.
+
+## Collaboration boundary
+
+**Copilot:** proposes changes, creates feature branches, commits files, verifies results and opens PRs when authorised.
+
+**Repository owner:** reviews proposed changes, approves and performs merges, configures repository protections and decides when work is complete.
+
+If MCP writes are unavailable, Copilot provides complete replacement files with repository-relative paths for manual application.
+
+## GitHub references
+
+- [Configure pull request merge methods](https://<scrubbed-url-domain>/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges)
+- [Manage automatic branch deletion](https://<scrubbed-url-domain>/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches)
+- [About protected branches](https://<scrubbed-url-domain>/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+- [Rules available for rulesets](https://<scrubbed-url-domain>/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
