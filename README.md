@@ -10,6 +10,7 @@ A reusable GitHub repository template for evidence-led collaboration between a r
 2. Replace this README with the new project's purpose, setup and current state, retaining any relevant owner-configuration guidance.
 3. Review `AGENTS.md` and adjust project-specific conventions through a branch and pull request.
 4. Configure repository settings and MCP permissions before allowing agent-assisted changes.
+5. Run `npm install` to install Markdown linting dependencies and activate the local Husky pre-commit hook.
 
 ## Repository owner checklist
 
@@ -33,21 +34,40 @@ Whilst not technically required I prefer squash merging. This combines a PR's co
 Where supported, in **Settings → Rules → Rulesets** (or **Settings → Branches** for branch protection), review rules targeting `main` or the repository's actual default branch:
 
 - Require changes to reach the default branch through a pull request.
-- Consider requiring approving reviews and relevant status checks where practical.
+- Require the `markdownlint` status check to pass before merging, selecting **GitHub Actions** as its source.
+- Consider requiring approving reviews where practical.
 - Restrict force pushes and branch deletion.
 - Review bypass permissions, including administrator exemptions, so the effective policy matches the intended human approval boundary.
 - Test the effective controls with a safe, non-destructive change before relying on them.
 
 ![Ruleset Settings](./Git%20Ruleset.png)
 
+Under **Automated verification**, enable **Require status checks to pass** and add `markdownlint` from **GitHub Actions**. The screenshot below shows the configuration used for this template. It does not prove that an individual repository has the rule enabled or enforced.
+
+![Required Markdown lint check](./Git%20Required%20Checks.png)
+
+A successful GitHub Actions run is a mandatory merge gate only when the repository's active ruleset requires that check. The local Husky hook is useful for early feedback, but cannot enforce commits created remotely through GitHub MCP.
+
 **GitHub plan limitations:** Branch protection rules and rulesets may not be enforced on private repositories under some GitHub plans. Check the repository's own settings warnings and verify enforcement rather than assuming a configured rule is active. Where enforcement is unavailable:
 
-1. Establish a separate github account for Copilot for audit purposes and add it as a contributor to the Repo. This will not prevent direct writes to main but will provide evidence of it occurring.
+1. Establish a separate GitHub account for Copilot for audit purposes and add it as a collaborator to the repository. This will not prevent direct writes to `main` but will provide attribution if they occur.
 2. Keep Copilot writes on dedicated feature branches, never the default branch.
 3. Retain human review and manual merging of pull requests.
 4. Inspect PR changes and verify the merged result.
 
 These are **procedural safeguards, not equivalent technical protection** against direct writes. An MCP approval prompt is an additional control, **not a substitute for GitHub branch protection or rulesets**. `AGENTS.md` is a behavioural agreement, not an enforcement mechanism; the repository owner must configure and verify effective controls.
+
+### Markdown validation
+
+This template uses `DavidAnson/markdownlint` via `markdownlint-cli2`, with shared rules in `.markdownlint.json`.
+
+1. Install Node.js and npm if they are not already available.
+2. Run `npm install` in a local clone to install the development dependencies and configure Husky.
+3. Run `npm run lint:md` to validate Markdown manually.
+4. Make a local Git commit to exercise the `.husky/pre-commit` hook, which runs the same command.
+5. Verify the `markdownlint` GitHub Actions check on each pull request before merging.
+
+The hook does not run for commits created through GitHub MCP or the GitHub web interface. GitHub Actions validates those commits after they are pushed. Local hooks can also be bypassed; the repository Ruleset provides the independent merge gate where enforced.
 
 ### MCP permissions
 
