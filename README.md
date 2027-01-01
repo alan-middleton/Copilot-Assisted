@@ -42,7 +42,7 @@ Where supported, in **Settings → Rules → Rulesets** (or **Settings → Branc
 
 **GitHub plan limitations:** Branch protection rules and rulesets may not be enforced on private repositories under some GitHub plans. Check the repository's own settings warnings and verify enforcement rather than assuming a configured rule is active. Where enforcement is unavailable:
 
-1. Establish a separate github account for Copilot for audit purposes and add it as a contributor to the Repo. This will not prevent direct writes to main but will provide evidence of it occuring.
+1. Establish a separate github account for Copilot for audit purposes and add it as a contributor to the Repo. This will not prevent direct writes to main but will provide evidence of it occurring.
 1. Keep Copilot writes on dedicated feature branches, never the default branch.
 1. Retain human review and manual merging of pull requests.
 1. Inspect PR changes and verify the merged result.
@@ -51,7 +51,7 @@ These are **procedural safeguards, not equivalent technical protection** against
 
 ### MCP permissions
 
-Within Copilot, Settings, Sources, Github, Write/Delete tools 
+Within Copilot, Settings, Sources, GitHub, Write/Delete tools 
 
 - Review which GitHub MCP operations are enabled and their approval settings.
 - Permit branch creation, file writes and PR creation as appropriate for the project.
@@ -79,7 +79,7 @@ Within Copilot, Settings, Sources, Github, Write/Delete tools
 | Update pull request | Always allow |
 | Update pull request branch | Always allow |
 
-Although Copilot supports real time approvals of these requests at time of writing we have found this this isn't reliably maintained across the conversation or permanently and so must be correctly configured in the Connector settings.
+Although Copilot supports real-time approval prompts, our testing found that approval behaviour was not consistently retained across conversations. We therefore recommend explicitly configuring permissions in the connector settings rather than relying solely on interactive approval prompts.
 
 ## Collaboration boundary
 
