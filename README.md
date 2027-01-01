@@ -7,9 +7,9 @@ A reusable GitHub repository template for evidence-led collaboration between a r
 ## Start a project
 
 1. Select **Use this template** on GitHub and create a new repository.
-2. Replace this README with the new project's purpose, setup and current state, retaining any relevant owner-configuration guidance.
-3. Review `AGENTS.md` and adjust project-specific conventions through a branch and pull request.
-4. Configure repository settings and MCP permissions before allowing agent-assisted changes.
+1. Replace this README with the new project's purpose, setup and current state, retaining any relevant owner-configuration guidance.
+1. Review `AGENTS.md` and adjust project-specific conventions through a branch and pull request.
+1. Configure repository settings and MCP permissions before allowing agent-assisted changes.
 
 ## Repository owner checklist
 
@@ -38,11 +38,11 @@ Where supported, in **Settings → Rules → Rulesets** (or **Settings → Branc
 - Review bypass permissions, including administrator exemptions, so the effective policy matches the intended human approval boundary.
 - Test the effective controls with a safe, non-destructive change before relying on them.
 
-![alt text](./Git%20Ruleset.png)
+![Ruleset Settings](./Git%20Ruleset.png)
 
 **GitHub plan limitations:** Branch protection rules and rulesets may not be enforced on private repositories under some GitHub plans. Check the repository's own settings warnings and verify enforcement rather than assuming a configured rule is active. Where enforcement is unavailable:
 
-1. Establish a seperate github account for Copilot for audit purposes and add it as a contributor to the Repo.
+1. Establish a separate github account for Copilot for audit purposes and add it as a contributor to the Repo. This will not prevent direct writes to main but will provide evidence of it occuring.
 1. Keep Copilot writes on dedicated feature branches, never the default branch.
 1. Retain human review and manual merging of pull requests.
 1. Inspect PR changes and verify the merged result.
@@ -60,26 +60,26 @@ Within Copilot, Settings, Sources, Github, Write/Delete tools
 
 | Permission | Setting |
 | --- | --- |
-| Add comment to pending review | Meeds approval |
+| Add comment to pending review | Needs approval |
 | Add issue comment | Needs approval |
-| Add reply to pull request comment | Meeds approval |
+| Add reply to pull request comment | Needs approval |
 | Create branch | Always allow |
 | Create or update file | Always allow |
 | Create pull request | Always allow |
 | Delete file | Needs approval |
 | Fork repository | Needs approval |
-| Issue write | Aways allow |
+| Issue write | Always allow |
 | Merge pull request | Needs approval |
 | Pull request review write | Needs approval |
 | Push files | Always allow |
 | Request copilot review | Needs approval |
-| Sub issue write | Always allows |
+| Sub issue write | Always allow |
 | Update issue comment | Needs approval |
 | Update issue status | Always allow |
 | Update pull request | Always allow |
 | Update pull request branch | Always allow |
 
-Although Copilot supports real time approvals of these requests at time of writing we have found this this isn't reliably maintained across the conversation or permenantly and so must be correctly configured in the Connector settings.
+Although Copilot supports real time approvals of these requests at time of writing we have found this this isn't reliably maintained across the conversation or permanently and so must be correctly configured in the Connector settings.
 
 ## Collaboration boundary
 
