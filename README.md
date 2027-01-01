@@ -85,14 +85,12 @@ The hook does not run for commits created through GitHub MCP or the GitHub web i
 
 ### MCP permissions
 
-Within Copilot, Settings, Sources, GitHub, Write/Delete tools
+Within Copilot → Settings → Sources → GitHub → Write/Delete tools, configure the approval requirements for GitHub MCP operations.
 
-- Review which GitHub MCP operations are enabled and their approval settings.
-- Permit branch creation, file writes and PR creation as appropriate for the project.
-- Keep merge and other high-risk operations subject to human control; do not grant blanket approval merely because an operation is available.
-- If an approval is denied, confirm the requested operation did not change repository state.
+The following recommended permissions balance two principles:
 
-The table below records our agreed permission recommendations. The repository owner must configure these in the connector; changing this README does not change connector permissions.
+- Least privilege: Restrict operations that are not needed for the current workflow.
+- Copilot autonomy: Allow routine development activities without unnecessary approval prompts, while retaining human control over merging.
 
 | Permission | Setting |
 | --- | --- |
@@ -117,15 +115,15 @@ The table below records our agreed permission recommendations. The repository ow
 
 Issue-related permissions can be revisited if the backlog moves from `TODO.md` to GitHub Issues.
 
-Although Copilot supports real-time approval prompts, our testing found that approval behaviour was not consistently retained across conversations. We therefore recommend explicitly configuring permissions in the connector settings rather than relying solely on interactive approval prompts.
+Although Copilot supports real-time approval prompts, our testing found that approval behaviour was not consistently retained through or across conversations. We therefore recommend explicitly configuring permissions in the connector settings rather than relying solely on interactive approval prompts.
 
 ## Collaboration boundary
 
-**Copilot:** proposes changes, creates feature branches, commits files, verifies results and opens PRs when authorised.
+**Copilot:** proposes changes, creates feature branches, commits files, verifies results and opens PRs for review.
 
-**Repository owner:** reviews proposed changes, approves and performs merges, configures repository protections and decides when work is complete.
+**Repository owner:** maintain repository protections, reviews proposed changes, approves and performs merges and decides when work is complete.
 
-If MCP writes are unavailable, Copilot provides complete replacement files with repository-relative paths for manual application.
+If MCP writes are unavailable, Copilot can provide complete replacement files with repository-relative paths for manual application.
 
 ## GitHub references
 
