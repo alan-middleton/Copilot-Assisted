@@ -73,7 +73,7 @@ These are **procedural safeguards, not equivalent technical protection** against
 
 ### Markdown validation
 
-This template uses `DavidAnson/markdownlint` via `markdownlint-cli2`, with shared rules in `.markdownlint.json`.
+This template uses [DavidAnson/markdownlint](https://github.com/DavidAnson/markdownlint) via `markdownlint-cli2`, with shared rules in `.markdownlint.json`.
 
 1. Install Node.js and npm if they are not already available.
 1. Run `npm install` in a local clone to install the development dependencies and configure Husky.
@@ -92,6 +92,8 @@ Within Copilot, Settings, Sources, GitHub, Write/Delete tools
 - Keep merge and other high-risk operations subject to human control; do not grant blanket approval merely because an operation is available.
 - If an approval is denied, confirm the requested operation did not change repository state.
 
+The table below records our agreed permission recommendations. The repository owner must configure these in the connector; changing this README does not change connector permissions.
+
 | Permission | Setting |
 | --- | --- |
 | Add comment to pending review | Needs approval |
@@ -102,16 +104,18 @@ Within Copilot, Settings, Sources, GitHub, Write/Delete tools
 | Create pull request | Always allow |
 | Delete file | Needs approval |
 | Fork repository | Needs approval |
-| Issue write | Always allow |
+| Issue write | Needs approval |
 | Merge pull request | Needs approval |
 | Pull request review write | Needs approval |
 | Push files | Always allow |
 | Request copilot review | Needs approval |
-| Sub issue write | Always allow |
+| Sub issue write | Needs approval |
 | Update issue comment | Needs approval |
-| Update issue status | Always allow |
+| Update issue status | Needs approval |
 | Update pull request | Always allow |
 | Update pull request branch | Always allow |
+
+Issue-related permissions can be revisited if the backlog moves from `TODO.md` to GitHub Issues.
 
 Although Copilot supports real-time approval prompts, our testing found that approval behaviour was not consistently retained across conversations. We therefore recommend explicitly configuring permissions in the connector settings rather than relying solely on interactive approval prompts.
 
@@ -125,7 +129,7 @@ If MCP writes are unavailable, Copilot provides complete replacement files with 
 
 ## GitHub references
 
-- [Configure pull request merge methods](https://<scrubbed-url-domain>/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges)
-- [Manage automatic branch deletion](https://<scrubbed-url-domain>/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches)
-- [About protected branches](https://<scrubbed-url-domain>/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
-- [Rules available for rulesets](https://<scrubbed-url-domain>/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
+- [Configure pull request merge methods](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges)
+- [Manage automatic branch deletion](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches)
+- [About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+- [Rules available for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
