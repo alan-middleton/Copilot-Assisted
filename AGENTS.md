@@ -48,16 +48,16 @@ multi-file pushes and pull request creation. Use these capabilities when
 available, subject to MCP authorisation and repository controls.
 
 1. Copilot and the repository owner establish the scope and approach.
-2. Copilot creates a dedicated branch from the default branch.
-3. Copilot reads the branch and prepares complete, ready-to-use changed
+1. Copilot creates a dedicated branch from the default branch.
+1. Copilot reads the branch and prepares complete, ready-to-use changed
    files with repository-relative paths. Do not provide partial patches,
    diffs or isolated snippets as implementation deliverables.
-4. Copilot commits changes to the working branch, never directly to `main`.
-5. Copilot reads back the committed files and verifies their contents.
-6. Copilot creates a concise pull request targeting the default branch.
-7. Copilot reviews the pull request, including its diff, tests and risks.
-8. The repository owner reviews and merges the pull request.
-9. Copilot verifies the merged state and refreshes project context.
+1. Copilot commits changes to the working branch, never directly to `main`.
+1. Copilot reads back the committed files and verifies their contents.
+1. Copilot creates a concise pull request targeting the default branch.
+1. Copilot reviews the pull request, including its diff, tests and risks.
+1. The repository owner reviews and merges the pull request.
+1. Copilot verifies the merged state and refreshes project context.
 
 ### Approval and Fallback
 

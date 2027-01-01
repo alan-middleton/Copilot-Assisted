@@ -7,10 +7,10 @@ A reusable GitHub repository template for evidence-led collaboration between a r
 ## Start a project
 
 1. Select **Use this template** on GitHub and create a new repository.
-2. Replace this README with the new project's purpose, setup and current state, retaining any relevant owner-configuration guidance.
-3. Review `AGENTS.md` and adjust project-specific conventions through a branch and pull request.
-4. Configure repository settings and MCP permissions before allowing agent-assisted changes.
-5. Run `npm install` to install Markdown linting dependencies and activate the local Husky pre-commit hook.
+1. Replace this README with the new project's purpose, setup and current state, retaining any relevant owner-configuration guidance.
+1. Review `AGENTS.md` and adjust project-specific conventions through a branch and pull request.
+1. Configure repository settings and MCP permissions before allowing agent-assisted changes.
+1. Run `npm install` to install Markdown linting dependencies and activate the local Husky pre-commit hook.
 
 ## Repository owner checklist
 
@@ -51,9 +51,9 @@ A successful GitHub Actions run is a mandatory merge gate only when the reposito
 **GitHub plan limitations:** Branch protection rules and rulesets may not be enforced on private repositories under some GitHub plans. Check the repository's own settings warnings and verify enforcement rather than assuming a configured rule is active. Where enforcement is unavailable:
 
 1. Establish a separate GitHub account for Copilot for audit purposes and add it as a collaborator to the repository. This will not prevent direct writes to `main` but will provide attribution if they occur.
-2. Keep Copilot writes on dedicated feature branches, never the default branch.
-3. Retain human review and manual merging of pull requests.
-4. Inspect PR changes and verify the merged result.
+1. Keep Copilot writes on dedicated feature branches, never the default branch.
+1. Retain human review and manual merging of pull requests.
+1. Inspect PR changes and verify the merged result.
 
 These are **procedural safeguards, not equivalent technical protection** against direct writes. An MCP approval prompt is an additional control, **not a substitute for GitHub branch protection or rulesets**. `AGENTS.md` is a behavioural agreement, not an enforcement mechanism; the repository owner must configure and verify effective controls.
 
@@ -62,10 +62,10 @@ These are **procedural safeguards, not equivalent technical protection** against
 This template uses `DavidAnson/markdownlint` via `markdownlint-cli2`, with shared rules in `.markdownlint.json`.
 
 1. Install Node.js and npm if they are not already available.
-2. Run `npm install` in a local clone to install the development dependencies and configure Husky.
-3. Run `npm run lint:md` to validate Markdown manually.
-4. Make a local Git commit to exercise the `.husky/pre-commit` hook, which runs the same command.
-5. Verify the `markdownlint` GitHub Actions check on each pull request before merging.
+1. Run `npm install` in a local clone to install the development dependencies and configure Husky.
+1. Run `npm run lint:md` to validate Markdown manually.
+1. Make a local Git commit to exercise the `.husky/pre-commit` hook, which runs the same command.
+1. Verify the `markdownlint` GitHub Actions check on each pull request before merging.
 
 The hook does not run for commits created through GitHub MCP or the GitHub web interface. GitHub Actions validates those commits after they are pushed. Local hooks can also be bypassed; the repository Ruleset provides the independent merge gate where enforced.
 
