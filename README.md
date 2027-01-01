@@ -2,19 +2,37 @@
 
 A reusable GitHub repository template for evidence-led collaboration between a repository owner and Microsoft Copilot.
 
-`AGENTS.md` describes the agent's working practices. This README describes the **human repository owner's** setup and approval responsibilities. The template does not configure GitHub permissions or protection rules automatically.
+This README describes how to configure the appropriate GitHub repository and Microsoft Copilot settings for effective, secure collaboration. These settings must be configured by the repository owner and are not applied automatically by the template.
 
-## Start a project
+`AGENTS.md` defines Copilot's working practices, including development conventions, validation requirements and the boundaries of its responsibilities.
+
+## Start a new project
 
 1. Select **Use this template** on GitHub and create a new repository.
 1. Replace this README with the new project's purpose, setup and current state, retaining any relevant owner-configuration guidance.
-1. Review `AGENTS.md` and adjust project-specific conventions through a branch and pull request.
-1. Configure repository settings and MCP permissions before allowing agent-assisted changes.
-1. Run `npm install` to install Markdown linting dependencies and activate the local Husky pre-commit hook.
+1. Continue with **Next steps** below.
+
+## Update an existing project
+
+1. Copy `AGENTS.md` from this template into the existing repository.
+1. Bring across the Markdown validation setup: `.markdownlint.json`, `.markdownlint-cli2.jsonc`, `.husky/pre-commit` and `.github/workflows/markdownlint.yml`.
+1. Integrate the `lint:md` script, Husky and markdownlint dependencies, and the `prepare` script from this template's `package.json` into the existing project's `package.json`. If the project has no Node.js configuration, copy `package.json` and `package-lock.json` together instead. For an existing Node.js project, regenerate its lockfile after integration.
+1. Ensure `.gitignore` excludes `node_modules/`, without overwriting existing ignore rules. Review any existing linting or CI configuration to avoid conflicting checks.
+1. Continue with **Next steps** below.
+
+## Next steps
+
+These steps apply to both new and existing projects:
+
+1. Review `AGENTS.md` and adapt project-specific conventions through a branch and pull request.
+1. Complete the **Repository owner checklist** below to configure GitHub settings and Copilot MCP permissions.
+1. Install Node.js and npm if needed, then run `npm install` to install dependencies and activate Husky.
+1. Run `npm run lint:md` and resolve any findings before committing.
+1. Verify that the `markdownlint` GitHub Actions check runs and that the repository's branch protection or ruleset enforces it where supported.
 
 ## Repository owner checklist
 
-These are recommended settings for the human owner to review on **each new repository**. They are not enforced by `AGENTS.md`.
+These are recommended settings for the human owner to review on **each repository**, whether new or existing. They are not enforced by `AGENTS.md`.
 
 ### Pull request merging
 
