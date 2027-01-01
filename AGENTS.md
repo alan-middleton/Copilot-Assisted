@@ -43,8 +43,8 @@ available, subject to MCP authorisation and repository controls.
 
 1. Copilot and the repository owner establish the objective, scope, acceptance criteria and validation approach.
    Identify material assumptions, risks and decisions requiring human input. Keep this lightweight and proportionate to the change.
-3. Copilot creates a dedicated branch from the default branch.
-4. Copilot reads the branch and prepares complete, ready-to-use changed
+1. Copilot creates a dedicated branch from the default branch.
+1. Copilot reads the branch and prepares complete, ready-to-use changed
    files with repository-relative paths. Do not provide partial patches,
    diffs or isolated snippets as implementation deliverables.
 1. Copilot commits changes to the working branch, never directly to `main`.
