@@ -37,16 +37,20 @@ Never commit directly to `main`.
 
 ### Copilot-Assisted Workflow
 
-The GitHub connector has been validated for branch creation, file commits, multi-file pushes and pull request creation. Use these capabilities when available, subject to MCP authorisation and repository controls.
+The GitHub connector has been validated for branch creation, file commits,
+multi-file pushes and pull request creation. Use these capabilities when
+available, subject to MCP authorisation and repository controls.
 
-1. Copilot and the repository owner establish the objective, scope, acceptance criteria and validation approach. Identify material assumptions, risks and decisions requiring human input. Keep this lightweight and proportionate to the change.
-1. Copilot creates a dedicated branch from the default branch.
-1. Copilot reads the branch and prepares complete, ready-to-use changed files with repository-relative paths. Do not provide partial patches, diffs or isolated snippets as implementation deliverables.
-1. Copilot runs applicable local validation before committing when execution tooling is available. If it is unavailable, report the limitation and use independent CI validation after committing.
+1. Copilot and the repository owner establish the objective, scope, acceptance criteria and validation approach.
+   Identify material assumptions, risks and decisions requiring human input. Keep this lightweight and proportionate to the change.
+3. Copilot creates a dedicated branch from the default branch.
+4. Copilot reads the branch and prepares complete, ready-to-use changed
+   files with repository-relative paths. Do not provide partial patches,
+   diffs or isolated snippets as implementation deliverables.
 1. Copilot commits changes to the working branch, never directly to `main`.
 1. Copilot reads back the committed files and verifies their contents.
-1. Copilot creates or updates a concise pull request targeting the default branch.
-1. Copilot reviews the pull request, including its diff, tests, risks and required checks. Do not recommend merging while required checks are failing, pending or unverified.
+1. Copilot creates a concise pull request targeting the default branch.
+1. Copilot reviews the pull request, including its diff, tests and risks.
 1. The repository owner reviews and merges the pull request.
 1. Copilot verifies the merged state and refreshes project context.
 

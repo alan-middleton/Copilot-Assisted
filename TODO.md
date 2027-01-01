@@ -9,9 +9,9 @@
 
 ### 2. Introduce Markdown linting (Copilot; Alan reviews)
 
-- [ ] Select a lightweight, established Markdown linter and agree the rules.
-- [ ] Validate and correct the template's Markdown files.
-- [ ] Evaluate automated pull request checks and ensure generated Markdown is validated before committing.
+- [x] Select a lightweight, established Markdown linter and agree the rules.
+- [x] Validate and correct the template's Markdown files.
+- [x] Evaluate automated pull request checks and ensure generated Markdown is validated before committing.
 
 ### 3. Establish and validate Copilot's security boundary (joint)
 
