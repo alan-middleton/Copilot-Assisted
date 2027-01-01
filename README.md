@@ -34,17 +34,13 @@ Whilst not technically required I prefer squash merging. This combines a PR's co
 Where supported, in **Settings → Rules → Rulesets** (or **Settings → Branches** for branch protection), review rules targeting `main` or the repository's actual default branch:
 
 - Require changes to reach the default branch through a pull request.
-- Require the `markdownlint` status check to pass before merging, selecting **GitHub Actions** as its source.
+- Under **Automated verification**, enable **Require status checks to pass**, add `markdownlint` as a required check and select **GitHub Actions** as its source.
 - Consider requiring approving reviews where practical.
 - Restrict force pushes and branch deletion.
 - Review bypass permissions, including administrator exemptions, so the effective policy matches the intended human approval boundary.
 - Test the effective controls with a safe, non-destructive change before relying on them.
 
 ![Ruleset Settings](./Git%20Ruleset.png)
-
-Under **Automated verification**, enable **Require status checks to pass** and add `markdownlint` from **GitHub Actions**. The screenshot below shows the configuration used for this template. It does not prove that an individual repository has the rule enabled or enforced.
-
-![Required Markdown lint check](./Git%20Required%20Checks.png)
 
 A successful GitHub Actions run is a mandatory merge gate only when the repository's active ruleset requires that check. The local Husky hook is useful for early feedback, but cannot enforce commits created remotely through GitHub MCP.
 
