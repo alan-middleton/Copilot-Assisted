@@ -24,7 +24,9 @@ In **Settings → General → Pull Requests**:
 - Enable **Automatically delete head branches** after merging.
 - Leave **Allow auto-merge** disabled to retain an explicit human merge decision.
 
-Squash merging combines a PR's commits into one commit on the default branch. It keeps history concise but does not preserve intermediate commits there.
+![Pull Request Settings](./Git%20Pull%20Requests.png)
+
+Whilst not technically required I prefer squash merging. This combines a PR's commits into one commit on the default branch. It keeps history concise but does not preserve intermediate commits there.
 
 ### Protect the default branch
 
@@ -36,21 +38,48 @@ Where supported, in **Settings → Rules → Rulesets** (or **Settings → Branc
 - Review bypass permissions, including administrator exemptions, so the effective policy matches the intended human approval boundary.
 - Test the effective controls with a safe, non-destructive change before relying on them.
 
+![alt text](./Git%20Ruleset.png)
+
 **GitHub plan limitations:** Branch protection rules and rulesets may not be enforced on private repositories under some GitHub plans. Check the repository's own settings warnings and verify enforcement rather than assuming a configured rule is active. Where enforcement is unavailable:
 
+1. Establish a seperate github account for Copilot for audit purposes and add it as a contributor to the Repo.
 1. Keep Copilot writes on dedicated feature branches, never the default branch.
-2. Do not authorise direct writes to the default branch through MCP.
-3. Retain human review and manual merging of pull requests.
-4. Inspect PR changes and verify the merged result.
+1. Retain human review and manual merging of pull requests.
+1. Inspect PR changes and verify the merged result.
 
 These are **procedural safeguards, not equivalent technical protection** against direct writes. An MCP approval prompt is an additional control, **not a substitute for GitHub branch protection or rulesets**. `AGENTS.md` is a behavioural agreement, not an enforcement mechanism; the repository owner must configure and verify effective controls.
 
 ### MCP permissions
 
+Within Copilot, Settings, Sources, Github, Write/Delete tools 
+
 - Review which GitHub MCP operations are enabled and their approval settings.
 - Permit branch creation, file writes and PR creation as appropriate for the project.
 - Keep merge and other high-risk operations subject to human control; do not grant blanket approval merely because an operation is available.
 - If an approval is denied, confirm the requested operation did not change repository state.
+
+| Permission | Setting |
+| --- | --- |
+| Add comment to pending review | Meeds approval |
+| Add issue comment | Needs approval |
+| Add reply to pull request comment | Meeds approval |
+| Create branch | Always allow |
+| Create or update file | Always allow |
+| Create pull request | Always allow |
+| Delete file | Needs approval |
+| Fork repository | Needs approval |
+| Issue write | Aways allow |
+| Merge pull request | Needs approval |
+| Pull request review write | Needs approval |
+| Push files | Always allow |
+| Request copilot review | Needs approval |
+| Sub issue write | Always allows |
+| Update issue comment | Needs approval |
+| Update issue status | Always allow |
+| Update pull request | Always allow |
+| Update pull request branch | Always allow |
+
+Although Copilot supports real time approvals of these requests at time of writing we have found this this isn't reliably maintained across the conversation or permenantly and so must be correctly configured in the Connector settings.
 
 ## Collaboration boundary
 
