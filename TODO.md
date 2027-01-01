@@ -4,8 +4,8 @@
 
 ### 1. Improve README (Alan)
 
-- [ ] Add screenshots and configuration context to `README.md`.
-- [ ] Distinguish observed settings, verified behaviour and known limitations.
+- [x] Add screenshots and configuration context to `README.md`.
+- [x] Distinguish observed settings, verified behaviour and known limitations.
 
 ### 2. Introduce Markdown linting (Copilot; Alan reviews)
 
