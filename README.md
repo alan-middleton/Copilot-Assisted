@@ -7,9 +7,9 @@ A reusable GitHub repository template for evidence-led collaboration between a r
 ## Start a project
 
 1. Select **Use this template** on GitHub and create a new repository.
-1. Replace this README with the new project's purpose, setup and current state, retaining any relevant owner-configuration guidance.
-1. Review `AGENTS.md` and adjust project-specific conventions through a branch and pull request.
-1. Configure repository settings and MCP permissions before allowing agent-assisted changes.
+2. Replace this README with the new project's purpose, setup and current state, retaining any relevant owner-configuration guidance.
+3. Review `AGENTS.md` and adjust project-specific conventions through a branch and pull request.
+4. Configure repository settings and MCP permissions before allowing agent-assisted changes.
 
 ## Repository owner checklist
 
@@ -43,15 +43,15 @@ Where supported, in **Settings → Rules → Rulesets** (or **Settings → Branc
 **GitHub plan limitations:** Branch protection rules and rulesets may not be enforced on private repositories under some GitHub plans. Check the repository's own settings warnings and verify enforcement rather than assuming a configured rule is active. Where enforcement is unavailable:
 
 1. Establish a separate github account for Copilot for audit purposes and add it as a contributor to the Repo. This will not prevent direct writes to main but will provide evidence of it occurring.
-1. Keep Copilot writes on dedicated feature branches, never the default branch.
-1. Retain human review and manual merging of pull requests.
-1. Inspect PR changes and verify the merged result.
+2. Keep Copilot writes on dedicated feature branches, never the default branch.
+3. Retain human review and manual merging of pull requests.
+4. Inspect PR changes and verify the merged result.
 
 These are **procedural safeguards, not equivalent technical protection** against direct writes. An MCP approval prompt is an additional control, **not a substitute for GitHub branch protection or rulesets**. `AGENTS.md` is a behavioural agreement, not an enforcement mechanism; the repository owner must configure and verify effective controls.
 
 ### MCP permissions
 
-Within Copilot, Settings, Sources, GitHub, Write/Delete tools 
+Within Copilot, Settings, Sources, GitHub, Write/Delete tools
 
 - Review which GitHub MCP operations are enabled and their approval settings.
 - Permit branch creation, file writes and PR creation as appropriate for the project.
